@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Pocket Pong</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    html, body { margin:0; padding:0; height:100%; background:#0d0d0d; color:#fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;}
+    #wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; gap:12px; }
+    canvas { background: #111; border: 2px solid #222; border-radius: 12px; touch-action: none; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    button { background:#1e1e1e; color:#fff; border:1px solid #333; border-radius:10px; padding:10px 14px; font-size:16px; }
+    button:active { transform: scale(0.98); }
+    #hud { display:flex; align-items:center; gap:12px; }
+    .pill { padding:6px 10px; border:1px solid #333; border-radius:999px; background:#171717; font-size:14px;}
+    #msg { font-size:14px; color:#aaa; text-align:center; }
+    #credits { font-size:12px; color:#666; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="420" height="720" aria-label="Pong game area"></canvas>
+    <div id="hud" class="row">
+      <span class="pill" id="modeLabel">Mode: 1P vs CPU</span>
+      <span class="pill" id="scoreLabel">0 : 0</span>
+      <span class="pill" id="speedLabel">Speed: 1x</span>
+    </div>
+    <div class="row">
+      <button id="btnStart">Start</button>
+      <button id="btnPause">Pause</button>
+      <button id="btnReset">Reset</button>
+      <button id="btnMode">Toggle 1P / 2P</button>
+      <button id="btnSpeed">Speed</button>
+      <button id="btnSound">Sound: Off</button>
+    </div>
+    <div id="msg">Drag anywhere on your half to move your paddle. Turn phone to portrait for best play.</div>
+    <div id="credits">Installable: use “Add to Home Screen”. Works offline.</div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>
